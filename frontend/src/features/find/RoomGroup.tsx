@@ -1,3 +1,4 @@
+import { DocumentsSection } from '@/features/documents/DocumentsSection'
 import { WallListItem } from '@/features/find/WallListItem'
 import type { RoomGroupData } from '@/features/find/useWallSearch'
 
@@ -27,6 +28,7 @@ export function RoomGroup({ room, walls, idPrefix = '' }: RoomGroupProps) {
         <span aria-hidden="true" className="h-px flex-1 bg-line-strong" />
         <span aria-hidden="true" className="h-3 w-px shrink-0 bg-line-strong" />
       </div>
+      {walls[0] ? <DocumentsSection wallId={walls[0].id} scope="room" roomName={room} /> : null}
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {walls.map((wall) => (
           <WallListItem key={wall.id} wall={wall} />

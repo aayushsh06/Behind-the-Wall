@@ -15,12 +15,8 @@ PORT="${PORT:-8000}"
 
 log() { printf '\033[1;32m[serve]\033[0m %s\n' "$*"; }
 
-if [[ ! -x "$BACKEND/.venv/bin/uvicorn" ]]; then
-  log "Installing backend dependencies"
-  python3 -m venv "$BACKEND/.venv"
-  "$BACKEND/.venv/bin/pip" install --quiet --upgrade pip
-  "$BACKEND/.venv/bin/pip" install --quiet -e "$BACKEND"
-fi
+source "$ROOT/scripts/backend-deps.sh"
+ensure_backend runtime
 
 if [[ ! -d "$FRONTEND/node_modules" ]]; then
   log "Installing frontend dependencies"

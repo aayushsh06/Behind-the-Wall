@@ -14,13 +14,19 @@ scripts/   dev.sh (both services, live reload) and serve.sh (single-process depl
 
 ## Quick start
 
+Use Python 3.11 or newer. Node 22.12 or later on the 22.x line supports both the
+frontend and its tests. Vite also supports Node 20.19 or later on the 20.x line,
+but the locked Vitest release requires Node 22.12+ on 22.x, 24.x, or 26 and newer.
+
 ```
 ./scripts/dev.sh          # API on :8000, web on :5173, Ctrl+C stops both
 ./scripts/dev.sh --lan    # also reachable from a phone on the same Wi-Fi
 ```
 
 Dependencies install on first run (Python venv under `backend/.venv`, `node_modules`
-under `frontend/`). Open http://localhost:5173 and sign in with a demo account (the sign-in
+under `frontend/`). Both startup scripts refresh the backend environment when
+`backend/pyproject.toml` changes. Stop the app and rerun the script to pick up the
+new requirements. Open http://localhost:5173 and sign in with a demo account (the sign-in
 page can fill these in):
 
 | Account | Email | Password |
@@ -95,6 +101,18 @@ One-time setup (repository owner):
 5. Open the site and sign in with `homeowner@example.com` / `demo1234`.
 
 Locally nothing changes: without `DATABASE_URL` the app uses SQLite in `backend/data/`.
+
+## Invoices and inspection records
+
+Open a wall to find **Invoices and inspections**, or expand **Room invoices and
+inspections** under a room heading. Choose **Add document**, enter a title and date,
+select Invoice or Inspection record, and upload a PDF, JPEG, or PNG up to 4 MB.
+
+Homeowners and tradespeople who can view that location can add and read its documents.
+The uploader and homeowner can delete them. Room documents are shared across that
+homeowner's walls in the named room. Wall documents belong to the individual wall.
+Files are stored with their metadata in the existing database, including local SQLite
+under `backend/data/`.
 
 ## Email
 

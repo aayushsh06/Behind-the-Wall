@@ -10,11 +10,11 @@ from __future__ import annotations
 from collections.abc import Iterable
 from dataclasses import dataclass, field
 
-from sqlalchemy import or_, select, update
+from sqlalchemy import delete, or_, select, update
 from sqlalchemy.orm import Session
 
 from app.core.ids import new_id
-from app.models import Wall
+from app.models import Document, Wall
 from app.schemas import WallCreate, WallUpdate
 
 
@@ -109,6 +109,11 @@ class WallRepository:
             .where(Wall.pending_owner_email == email)
             .values(owner_id=homeowner_id, pending_owner_email=None)
         )
+        self._session.execute(
+            update(Document)
+            .where(Document.pending_owner_email == email)
+            .values(owner_id=homeowner_id, pending_owner_email=None)
+        )
         self._session.commit()
         return result.rowcount or 0
 
@@ -129,6 +134,7 @@ class WallRepository:
         return updated
 
     def delete(self, wall: Wall) -> None:
+        self._session.execute(delete(Document).where(Document.wall_id == wall.id))
         self._session.delete(wall)
         self._session.commit()
 
