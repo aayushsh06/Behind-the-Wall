@@ -25,7 +25,7 @@ export function HomeownerAccessSection() {
     <section className={CARD} id="access">
       <SectionHeading>Edit access</SectionHeading>
       <p className="mb-4 text-sm leading-relaxed text-fg-muted">
-        Your account is read-only: tradespeople record and update the walls in your home. A tradesperson who didn’t
+        Tradespeople record and update the walls in your home. You can add invoices and inspection records. A tradesperson who didn’t
         record a wall can ask to view and correct the walls in your home. Approve only people working on your home.
       </p>
 

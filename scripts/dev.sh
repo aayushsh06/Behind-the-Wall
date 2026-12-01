@@ -4,7 +4,7 @@
 #   ./scripts/dev.sh            # localhost only
 #   ./scripts/dev.sh --lan      # also reachable from phones on the same Wi-Fi
 #
-# Installs dependencies on first run. Ctrl+C stops both processes.
+# Refreshes backend dependencies when pyproject.toml changes. Ctrl+C stops both processes.
 
 set -euo pipefail
 
@@ -25,14 +25,7 @@ done
 
 log() { printf '\033[1;34m[dev]\033[0m %s\n' "$*"; }
 
-ensure_backend() {
-  if [[ ! -x "$BACKEND/.venv/bin/uvicorn" ]]; then
-    log "Creating Python virtualenv and installing backend dependencies"
-    python3 -m venv "$BACKEND/.venv"
-    "$BACKEND/.venv/bin/pip" install --quiet --upgrade pip
-    "$BACKEND/.venv/bin/pip" install --quiet -e "$BACKEND[dev]"
-  fi
-}
+source "$ROOT/scripts/backend-deps.sh"
 
 ensure_frontend() {
   if [[ ! -d "$FRONTEND/node_modules" ]]; then
@@ -51,7 +44,7 @@ cleanup() {
 }
 trap cleanup EXIT INT TERM
 
-ensure_backend
+ensure_backend dev
 ensure_frontend
 
 log "API  -> http://localhost:$API_PORT  (docs at /docs)"

@@ -10,6 +10,7 @@ import { MarkerList } from '@/features/find/MarkerList'
 import { WallActions } from '@/features/find/WallActions'
 import { WallPhoto } from '@/features/find/WallPhoto'
 import { clientOf } from '@/features/capture/useKnownRooms'
+import { DocumentsSection } from '@/features/documents/DocumentsSection'
 import { InvitePanel } from '@/features/handoff/InvitePanel'
 import { useSignedInUser } from '@/hooks/useAuth'
 import { useWall } from '@/hooks/useWall'
@@ -54,6 +55,8 @@ export function WallDetailPage() {
           <InvitePanel email={wall.pending_owner_email} wallTitle={title} senderName={user.name} />
         </div>
       ) : null}
+
+      <DocumentsSection wallId={wall.id} scope="wall" />
 
       {readOnly ? (
         <iframe
